@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -37,19 +37,42 @@ sound preferences are stored locally on the device.
 Normal gameplay is available without an internet
 connection.</p>
 
-<h2>4. Google services</h2>
-<p>The application includes Google Play Billing,
-Firebase App Check and Play Integrity components
-for planned purchase verification and application
-security. These services may process technical
-information when used. Premium purchases and
-server-side purchase verification are currently
-disabled.</p>
-<p>No dedicated advertising or analytics SDK is
-included in the application.</p>
+<h2>4. Offline operation and external services</h2>
+
+<p>This section describes MemorySafari version 0.9.8,
+build 17.</p>
+
+<p>MemorySafari operates offline. The application
+does not request Android INTERNET permission and
+does not directly transmit gameplay data to
+NovaByte Studio or external servers.</p>
+
+<p>Firebase Core, Firebase App Check, Google Play
+Integrity and Google Play Billing components have
+been removed from this build. Premium purchases
+are currently unavailable.</p>
+
+<p>No dedicated advertising, analytics or
+crash-reporting SDKs are included.</p>
+
+<p>Android application backup is disabled.
+Game progress and preferences remain stored
+locally on the device.</p>
+
+<p>Parents can open the privacy policy in an
+external browser. The browser and website
+hosting provider may process technical
+information when the website is accessed.</p>
+
+<p>Google Play may independently process
+information when distributing, installing or
+updating the application under Google's own
+privacy policies.</p>
+
 <p>Further information:
-<a href="https://policies.google.com/privacy">Google Privacy Policy</a> and
-<a href="https://firebase.google.com/support/privacy">Firebase Privacy Information</a>.</p>
+<a href="https://policies.google.com/privacy">
+Google Privacy Policy</a>.</p>
+
 
 <h2>5. Data deletion</h2>
 <p>Parents can reset game progress in the protected
@@ -91,11 +114,29 @@ features or data processing practices change.</p>
 <p>&copy; 2026 NovaByte Studio</p>
 </footer>
 <section id="sdk-transparency">
-<h2>Additional technical privacy information</h2>
-<p>MemorySafari includes Google Play Billing, Firebase App Check and Google Play Integrity for purchase verification and application security.</p>
-<p>These services may process technical information, including device model, operating system, SDK versions and application integrity information.</p>
-<p>Premium purchases and server-side purchase verification are currently disabled. Core gameplay works offline.</p>
-<p>No dedicated advertising, analytics or crash-reporting SDKs are included.</p>
+<h2>Information about older testing versions</h2>
+
+<p>Earlier testing builds, including build 16,
+contained Firebase Core, Firebase App Check,
+Google Play Integrity and Google Play Billing
+components for planned purchase verification
+and application security.</p>
+
+<p>These components may process technical
+information, including device characteristics,
+operating system information, SDK versions
+and application integrity information.</p>
+
+<p>Premium purchases and server-side purchase
+verification were disabled in the earlier
+testing releases.</p>
+
+<p>These components are no longer included
+in build 17.</p>
+
+<p>Further information:
+<a href="https://firebase.google.com/support/privacy">
+Firebase Privacy Information</a>.</p>
 </section>
 </main>
 </body>
