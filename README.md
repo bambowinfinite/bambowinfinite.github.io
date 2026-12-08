@@ -1,2 +1,2 @@
-# novabyte-studio-asd.github.io
+# Bambow Infinite
 Official Bambow Infinite website and application legal documents.
