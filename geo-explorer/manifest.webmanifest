@@ -1,0 +1,1 @@
+{"name":"Geo Explorer","short_name":"GeoExplorer","description":"","start_url":"/geo-explorer/","display":"standalone","background_color":"#071a2b","theme_color":"#0b3b5e","lang":"en","scope":"/geo-explorer/","icons":[{"src":"/geo-explorer/pwa-192.png","sizes":"192x192","type":"image/png"},{"src":"/geo-explorer/pwa-512.png","sizes":"512x512","type":"image/png"}]}
