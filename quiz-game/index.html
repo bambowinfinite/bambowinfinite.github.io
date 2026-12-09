@@ -28,7 +28,7 @@
       </span>
     </header>
 
-    <section class="stats" aria-label="Spielstatistik">
+    <section id="gameStats" class="stats" aria-label="Spielstatistik" hidden>
       <div class="stat">
         <span>Punkte</span>
         <strong id="score">0</strong>
@@ -43,54 +43,103 @@
       </div>
     </section>
 
-    <section id="home" class="panel hero">
-      <span class="eyebrow">ENTDECKE DIE WELT</span>
-      <h1>Wie gut kennst du die Flaggen der Welt?</h1>
-      <p>Teste dein geografisches Wissen und verbessere deinen persönlichen Rekord.</p>
+    <section id="home" class="menuHome">
 
-      <div class="features">
-        <span>250 Länder &amp; Gebiete</span>
-        <span>4 Antwortmöglichkeiten</span>
-        <span>Offline spielbar</span>
-      </div>
+  <div class="menuHero">
+    <div class="worldArt" aria-hidden="true">
 
-      <div class="settings">
-        <label>
-          Anzahl der Fragen
-          <select id="questionsSelect">
+      <img class="worldFlag flagA" data-menu-flag="de" alt="">
+      <img class="worldFlag flagB" data-menu-flag="br" alt="">
+      <img class="worldFlag flagC" data-menu-flag="jp" alt="">
+
+      <svg class="worldGlobe" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="55" fill="#37325c"/>
+        <circle cx="60" cy="60" r="44"
+                fill="#202c4c" stroke="#a5b4fc" stroke-width="2"/>
+        <ellipse cx="60" cy="60" rx="21" ry="44"
+                 fill="none" stroke="#a5b4fc" stroke-width="1.5"/>
+        <path d="M16 60H104 M23 36H97 M23 84H97"
+              fill="none" stroke="#a5b4fc" stroke-width="1.5"/>
+      </svg>
+
+      <img class="worldFlag flagD" data-menu-flag="ca" alt="">
+      <img class="worldFlag flagE" data-menu-flag="fr" alt="">
+      <img class="worldFlag flagF" data-menu-flag="au" alt="">
+    </div>
+
+    <h1>Bereit f&uuml;r die Welt?</h1>
+    <p>250 L&auml;nder &amp; Gebiete. Eine Herausforderung.</p>
+  </div>
+
+  <div class="menuRecord">
+    <span class="recordIcon" aria-hidden="true">&#127942;</span>
+    <div>
+      <span>Pers&ouml;nlicher Rekord</span>
+      <strong id="menuRecordValue">0</strong>
+    </div>
+    <span class="recordUnit">Punkte</span>
+  </div>
+
+  <div class="menuSettings">
+    <h2>Dein Quiz</h2>
+
+    <fieldset class="optionGroup">
+      <legend>Anzahl der Fragen</legend>
+
+      <select id="questionsSelect" hidden>
             <option value="10">10 Fragen</option>
             <option value="15" selected>15 Fragen</option>
             <option value="20">20 Fragen</option>
             <option value="30">30 Fragen</option>
           </select>
-        </label>
-        <label>
-          Zeit pro Frage
-          <select id="timeSelect">
+
+      <div class="optionRow">
+        <button type="button" data-select="questionsSelect"
+                data-value="10" aria-pressed="false">10</button>
+        <button type="button" data-select="questionsSelect"
+                data-value="15" aria-pressed="true">15</button>
+        <button type="button" data-select="questionsSelect"
+                data-value="20" aria-pressed="false">20</button>
+        <button type="button" data-select="questionsSelect"
+                data-value="30" aria-pressed="false">30</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="optionGroup">
+      <legend>Zeit pro Frage</legend>
+
+      <select id="timeSelect" hidden>
             <option value="6">6 Sekunden – Schwer</option>
             <option value="8">8 Sekunden</option>
             <option value="10" selected>10 Sekunden</option>
             <option value="12">12 Sekunden – Leicht</option>
           </select>
-        </label>
+
+      <div class="optionRow">
+        <button type="button" data-select="timeSelect"
+                data-value="6" aria-pressed="false">6 s</button>
+        <button type="button" data-select="timeSelect"
+                data-value="8" aria-pressed="false">8 s</button>
+        <button type="button" data-select="timeSelect"
+                data-value="10" aria-pressed="true">10 s</button>
+        <button type="button" data-select="timeSelect"
+                data-value="12" aria-pressed="false">12 s</button>
       </div>
+    </fieldset>
+  </div>
 
-      <button id="startBtn" class="primary wide" disabled>
-        Quiz starten
-      </button>
+  <button id="startBtn" class="primary wide menuStart" disabled>
+    <span aria-hidden="true">&#9654;</span> Quiz starten
+  </button>
 
-      <p id="status" class="muted" role="status">
-        Länderdaten werden geladen ...
-      </p>
+  <p id="menuSelection" class="menuSelection">
+    15 Fragen &middot; 10 Sekunden pro Frage
+  </p>
 
-      <details class="instructions">
-        <summary>So funktioniert das Quiz</summary>
-        <p>Wähle die richtige Antwort, bevor die Zeit abläuft.
-        Jede richtige Antwort bringt 10 Punkte und zusätzlich
-        2 Punkte pro verbleibender Sekunde.</p>
-        <p>Am Computer kannst du die Tasten 1–4 und Enter verwenden.</p>
-      </details>
-    </section>
+  <p id="status" class="muted" role="status">
+    L&auml;nderdaten werden geladen ...
+  </p>
+</section>
 
     <section id="game" class="panel" hidden>
       <div class="gameTop">
@@ -161,7 +210,7 @@
       </button>
     </section>
 
-    <section id="historyPanel" class="panel history">
+    <section id="historyPanel" class="panel history" hidden>
       <div class="sectionHeading">
         <div>
           <span class="eyebrow">DEIN FORTSCHRITT</span>
@@ -169,7 +218,30 @@
         </div>
       </div>
 
-      <div id="scoresList"></div>
+      <div class="menuStatGrid">
+  <div class="stat">
+    <span>Rekord</span>
+    <strong id="statisticsRecord">0</strong>
+  </div>
+
+  <div class="stat">
+    <span>Runden</span>
+    <strong id="statisticsRounds">0</strong>
+  </div>
+
+  <div class="stat">
+    <span>Genauigkeit</span>
+    <strong id="statisticsAccuracy">&mdash;</strong>
+  </div>
+</div>
+
+<p class="muted menuStatNote">
+  Statistik der letzten bis zu 30 gespeicherten Runden.
+</p>
+
+<h2>Deine Ergebnisse</h2>
+
+<div id="scoresList"></div>
 
       <div class="historyActions">
         <button id="downloadScoresBtn" class="secondary">
@@ -185,7 +257,74 @@
       <p id="storageNotice" class="muted" role="status"></p>
     </section>
 
-    <footer>
+    <section id="infoPanel" class="panel menuInfo" hidden>
+  <span class="eyebrow">BAMBOWINFINITE</span>
+  <h1>Information</h1>
+
+  <details open>
+    <summary>So funktioniert das Quiz</summary>
+    <p>Erkenne die Flagge und w&auml;hle eine von vier Antworten,
+       bevor die Zeit abl&auml;uft.</p>
+    <p>Jede richtige Antwort bringt 10 Punkte und zus&auml;tzlich
+       2 Punkte pro verbleibender Sekunde.</p>
+    <p>Am Computer kannst du die Tasten 1&ndash;4 und Enter verwenden.</p>
+  </details>
+
+  <details>
+    <summary>Offline spielen</summary>
+    <p>Nach erfolgreicher Einrichtung des Offline-Speichers
+       kannst du alle 250 Flaggen ohne Internetverbindung spielen.</p>
+    <p>Warte beim ersten Start auf die Anzeige
+       &bdquo;Offline bereit&ldquo;.</p>
+  </details>
+
+  <a class="infoLink" href="./privacy.html">
+    <span>Datenschutz</span>
+    <span aria-hidden="true">&rsaquo;</span>
+  </a>
+
+  <a class="infoLink" href="./about.html">
+    <span>&Uuml;ber die App &amp; Quellen</span>
+    <span aria-hidden="true">&rsaquo;</span>
+  </a>
+
+  <a class="infoLink" href="mailto:bambowinfinite@proton.me">
+    <span>Kontakt &amp; Feedback</span>
+    <span aria-hidden="true">&rsaquo;</span>
+  </a>
+
+  <div class="infoBrand">
+    <img src="./icon-192.png" alt="" width="56" height="56">
+    <strong>Flaggen-Quiz</strong>
+    <small>BAMBOWINFINITE</small>
+  </div>
+</section>
+
+<nav id="menuNav" class="menuNav" aria-label="Hauptnavigation">
+  <button type="button" data-screen="home" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/>
+    </svg>
+    <span>Start</span>
+  </button>
+
+  <button type="button" data-screen="statistics">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 20V12 M12 20V4 M20 20V8"/>
+    </svg>
+    <span>Statistik</span>
+  </button>
+
+  <button type="button" data-screen="info">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11V17 M12 7V8"/>
+    </svg>
+    <span>Info</span>
+  </button>
+</nav>
+
+<footer id="appFooter">
       <span>Flaggen-Quiz · BambowInfinite</span>
       <nav aria-label="Rechtliche Informationen">
         <a href="./privacy.html">Datenschutz</a>

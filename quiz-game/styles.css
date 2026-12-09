@@ -363,3 +363,361 @@ a { color: #c4b5fd; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* FLAG QUIZ PHASE 10A V2 */
+
+.menuHome {
+  display: grid;
+  gap: 12px;
+}
+
+.menuHero {
+  background: linear-gradient(145deg, #29294e, #1c2540);
+  border: 1px solid #41496c;
+  border-radius: 20px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.menuHero h1 {
+  font-size: clamp(23px, 5vw, 30px);
+  margin: 4px 0 5px;
+  line-height: 1.25;
+}
+
+.menuHero p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.worldArt {
+  position: relative;
+  height: 110px;
+  max-width: 290px;
+  margin: 0 auto 6px;
+}
+
+.worldGlobe {
+  width: 110px;
+  height: 110px;
+}
+
+.worldFlag {
+  position: absolute;
+  width: 44px;
+  height: 30px;
+  object-fit: contain;
+  padding: 3px;
+  border: 1px solid #50577c;
+  background: #373c60;
+  border-radius: 7px;
+  box-shadow: 0 3px 8px #0003;
+}
+
+.flagA {
+  top: 5px;
+  left: 8%;
+  transform: rotate(-12deg);
+}
+
+.flagB {
+  top: 58px;
+  left: 3%;
+  transform: rotate(9deg);
+}
+
+.flagC {
+  top: 8px;
+  right: 7%;
+  transform: rotate(12deg);
+}
+
+.flagD {
+  top: 65px;
+  right: 3%;
+  transform: rotate(-9deg);
+}
+
+.flagE {
+  top: 0;
+  left: 26%;
+  transform: rotate(-8deg);
+}
+
+.flagF {
+  bottom: 0;
+  right: 24%;
+  transform: rotate(8deg);
+}
+
+.menuRecord {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  background: #19233a;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.recordIcon {
+  font-size: 30px;
+}
+
+.menuRecord div {
+  flex: 1;
+  min-width: 0;
+}
+
+.menuRecord div span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.menuRecord strong {
+  display: block;
+  font-size: 27px;
+  line-height: 1.2;
+  color: #f5d28b;
+  overflow-wrap: anywhere;
+}
+
+.recordUnit {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.menuSettings {
+  padding: 14px;
+  border-radius: 16px;
+  background: #151d32;
+  border: 1px solid var(--border);
+}
+
+.menuSettings h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.optionGroup {
+  padding: 0;
+  border: 0;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+
+.optionGroup:last-child {
+  margin-bottom: 0;
+}
+
+.optionGroup legend {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.optionRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.optionRow button {
+  min-height: 44px;
+  padding: 7px 3px;
+  background: #27324a;
+  color: var(--text);
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.optionRow button[aria-pressed="true"] {
+  background: #b4a9fa;
+  color: #15152c;
+  border-color: #c4b5fd;
+}
+
+.menuStart {
+  min-height: 54px;
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.menuStart span {
+  margin-right: 7px;
+}
+
+.menuSelection {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.menuHome #status {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+}
+
+.menuNav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 7px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #151d32;
+}
+
+.menuNav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 11px;
+  min-height: 50px;
+  padding: 5px;
+  border-radius: 11px;
+}
+
+.menuNav button[aria-current="page"] {
+  color: #c4b5fd;
+  background: #2a294a;
+}
+
+.menuNav svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menuStatGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.menuStatGrid .stat span {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.menuStatGrid .stat strong {
+  overflow-wrap: anywhere;
+}
+
+.menuStatNote {
+  font-size: 12px;
+}
+
+.menuInfo details,
+.menuInfo .infoLink {
+  display: block;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #19233a;
+}
+
+.menuInfo summary {
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menuInfo details p {
+  font-size: 13px;
+}
+
+.menuInfo .infoLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.infoBrand {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 20px 10px 5px;
+}
+
+.infoBrand img {
+  border-radius: 13px;
+}
+
+.infoBrand small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.app[data-screen="home"],
+.app[data-screen="statistics"],
+.app[data-screen="info"] {
+  max-width: 480px;
+}
+
+.app[data-screen="home"] .header,
+.app[data-screen="statistics"] .header,
+.app[data-screen="info"] .header {
+  margin-bottom: 12px;
+  gap: 7px;
+}
+
+.app[data-screen="home"] .offline,
+.app[data-screen="statistics"] .offline,
+.app[data-screen="info"] .offline {
+  font-size: 10px;
+  padding: 4px 6px;
+}
+
+@media (max-width: 360px) {
+  .menuHero {
+    padding: 10px 8px;
+  }
+
+  .menuHome {
+    gap: 9px;
+  }
+
+  .worldArt {
+    height: 94px;
+  }
+
+  .worldGlobe {
+    width: 94px;
+    height: 94px;
+  }
+
+  .worldFlag {
+    width: 37px;
+    height: 26px;
+  }
+
+  .menuSettings {
+    padding: 10px;
+  }
+
+  .optionRow {
+    gap: 5px;
+  }
+}

@@ -87,6 +87,7 @@ function saveHistory(entry) {
 }
 
 function renderHistory() {
+  refreshMenuStats();
   const list = $("scoresList");
   list.replaceChildren();
 
@@ -125,18 +126,135 @@ function updateStats() {
   $("score").textContent = score;
   $("record").textContent = getHighScore();
   $("correctCount").textContent = correctCount;
+  refreshMenuStats();
 }
 
 function showScreen(name) {
-  screen = name;
+  const panels = {
+    home: "home",
+    game: "game",
+    results: "results",
+    statistics: "historyPanel",
+    info: "infoPanel"
+  };
 
-  for (const id of ["home", "game", "results"]) {
-    $(id).hidden = id !== name;
+  if (!Object.prototype.hasOwnProperty.call(panels, name)) {
+    return;
   }
 
-  $("historyPanel").hidden = name === "game";
+  screen = name;
 
+  for (const [page, id] of Object.entries(panels)) {
+    $(id).hidden = page !== name;
+  }
+
+  const menuVisible = ["home", "statistics", "info"].includes(name);
+
+  $("gameStats").hidden = menuVisible;
+  $("menuNav").hidden = !menuVisible;
+  $("appFooter").hidden = menuVisible;
+
+  document.querySelector(".app").dataset.screen = name;
+
+  $("menuNav").querySelectorAll("[data-screen]").forEach(button => {
+    if (button.dataset.screen === name) {
+      button.setAttribute("aria-current", "page");
+    } else {
+      button.removeAttribute("aria-current");
+    }
+  });
+
+  if (name === "statistics") {
+    renderHistory();
+  }
+
+  refreshMenuStats();
   window.scrollTo(0, 0);
+}
+
+function refreshMenuStats() {
+  const record = getHighScore();
+  const history = getHistory();
+
+  $("menuRecordValue").textContent = record;
+  $("statisticsRecord").textContent = record;
+  $("statisticsRounds").textContent = history.length;
+
+  const valid = history.filter(item =>
+    Number.isInteger(item.correctCount) &&
+    item.correctCount >= 0 &&
+    item.correctCount <= item.totalQuestions
+  );
+
+  const total = valid.reduce(
+    (sum, item) => sum + item.totalQuestions, 0
+  );
+
+  const correct = valid.reduce(
+    (sum, item) => sum + item.correctCount, 0
+  );
+
+  $("statisticsAccuracy").textContent = total
+    ? `${Math.round(correct / total * 100)}%`
+    : "\u2014";
+}
+
+function syncMenuSelections() {
+  document.querySelectorAll("[data-select]").forEach(button => {
+    const selected =
+      $(button.dataset.select).value === button.dataset.value;
+
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  $("menuSelection").textContent =
+    `${$("questionsSelect").value} Fragen \u00b7 ` +
+    `${$("timeSelect").value} Sekunden pro Frage`;
+}
+
+function setupMenu() {
+  document.querySelectorAll("[data-select]").forEach(button => {
+    button.addEventListener("click", () => {
+      const select = $(button.dataset.select);
+
+      if (!Array.from(select.options).some(
+        option => option.value === button.dataset.value
+      )) {
+        return;
+      }
+
+      select.value = button.dataset.value;
+      syncMenuSelections();
+    });
+  });
+
+  $("menuNav").querySelectorAll("[data-screen]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (!active) showScreen(button.dataset.screen);
+    });
+  });
+
+  const dataset = window.FLAG_QUIZ_COUNTRIES;
+
+  if (Array.isArray(dataset)) {
+    document.querySelectorAll("[data-menu-flag]").forEach(image => {
+      const country = dataset.find(item =>
+        String(item.code).toLowerCase() === image.dataset.menuFlag
+      );
+
+      if (country &&
+          typeof country.flagUrl === "string" &&
+          country.flagUrl.startsWith("data:image/png;base64,")) {
+        image.src = country.flagUrl;
+      } else {
+        image.hidden = true;
+      }
+    });
+  }
+
+  syncMenuSelections();
+  refreshMenuStats();
+  showScreen("home");
 }
 
 function shuffle(items) {
@@ -609,4 +727,5 @@ function initialize() {
 }
 
 initialize();
+setupMenu();
 setupOffline();
