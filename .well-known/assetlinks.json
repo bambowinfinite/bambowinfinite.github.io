@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.geoexplorer.app",
+      "sha256_cert_fingerprints": [
+        "13:9A:F5:DF:59:91:E4:04:CD:3F:10:5D:69:F9:D4:1A:0B:A5:D3:40:6E:A6:0C:7E:F6:38:3C:B6:06:3C:14:26"
+      ]
+    }
+  }
+]
