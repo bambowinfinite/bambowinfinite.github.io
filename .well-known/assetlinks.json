@@ -10,5 +10,17 @@
         "13:9A:F5:DF:59:91:E4:04:CD:3F:10:5D:69:F9:D4:1A:0B:A5:D3:40:6E:A6:0C:7E:F6:38:3C:B6:06:3C:14:26"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.asdreen.twa",
+      "sha256_cert_fingerprints": [
+        "2E:83:B7:3F:0B:3E:BB:D5:54:06:FF:06:55:80:BB:F2:26:C6:A4:2E:88:4B:33:89:FA:8D:8F:E6:6B:6F:D1:23"
+      ]
+    }
   }
 ]
