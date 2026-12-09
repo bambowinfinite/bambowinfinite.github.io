@@ -1,0 +1,20 @@
+Geo Explorer - Country Database
+
+Original database:
+https://github.com/mledoze/countries
+
+License:
+Open Database License (ODbL) 1.0
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Adapted by BambowInfinite.
+
+The database has been normalized for Geo Explorer,
+including selected country names, capitals, continent
+classifications, country codes and coordinates.
+
+The adapted country database is available under ODbL 1.0.
+See countries.json and LICENSE.txt in this directory.
+
+This database license does not apply to the independent
+Geo Explorer application source code.
