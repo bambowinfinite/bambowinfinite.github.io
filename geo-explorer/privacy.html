@@ -1,102 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy - Geo Explorer</title>
-  <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.55; margin: 0; padding: 0; background: #071a2b; color: #eaf2ff; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 18px; }
-    .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 18px; }
-    h1,h2 { margin: 0 0 12px; }
-    p, li { color: rgba(234,242,255,0.92); }
-    a { color: #4fd1c5; }
-    code { background: rgba(0,0,0,0.25); padding: 2px 6px; border-radius: 8px; }
-    .muted { color: rgba(234,242,255,0.75); font-size: 14px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a2b">
+<title>Privacy Policy - Geo Explorer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071a2b;color:#eaf2ff;font-family:system-ui,sans-serif;line-height:1.75}
+main{max-width:850px;margin:auto;padding:24px 18px}
+article{background:#102638;border:1px solid #ffffff22;border-radius:20px;padding:clamp(18px,4vw,36px)}
+h1{font-size:32px;line-height:1.2}
+h2{font-size:21px;margin-top:30px}
+a{color:#4fd1c5;overflow-wrap:anywhere}
+.muted{color:#b9c7da;font-size:14px}
+.back{display:inline-block;margin-bottom:20px}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>Privacy Policy</h1>
-      <p class="muted">Last updated: <span id="date"></span></p>
+<main>
+<a class="back" href="./">Back to Geo Explorer</a>
+<article>
+<h1>Privacy Policy</h1>
+<p class="muted">Last updated: December 9, 2026</p>
 
-      <p>
-        Geo Explorer (“the app”) is an educational geography app. This Privacy Policy explains what data the app
-        collects and how it is used.
-      </p>
+<p>Geo Explorer is an educational geography application
+provided by BambowInfinite.</p>
 
-      <h2>Data We Collect</h2>
-      <p>
-        Geo Explorer does <strong>not</strong> require you to create an account and does <strong>not</strong> collect
-        personal information such as your name, email address, phone number, or precise location.
-      </p>
+<h2>1. Personal information</h2>
+<p>Geo Explorer does not require an account or registration.
+The geography features do not ask for your name, telephone
+number, email address or precise device location.</p>
 
-      <h2>Local Storage (On Your Device)</h2>
-      <p>
-        The app may store non-personal data on your device using your browser/app storage (for example
-        <code>localStorage</code>) to improve performance and remember your progress.
-        This can include:
-      </p>
-      <ul>
-        <li>Quiz scores, streaks, and settings</li>
-        <li>Cached country data to load faster</li>
-      </ul>
-      <p>
-        This information stays on your device unless you clear the app’s storage or uninstall the app.
-      </p>
+<h2>2. Local device storage</h2>
+<p>The application stores quiz scores, answered-question
+counts, streaks and related progress on your device using
+local browser storage.</p>
+<p>These statistics are used to remember your progress.
+The application does not transmit quiz progress to a
+developer-operated server.</p>
+<p>Quiz progress can be reset using the Reset button in
+each quiz. You can also clear the application's browser
+or site storage through your device settings.</p>
 
-      <h2>Third-Party Services</h2>
-      <p>
-        To provide features, the app may request data from third-party services:
-      </p>
-      <ul>
-        <li><strong>Country data</strong> may be loaded from REST Countries (public API).</li>
-        <li><strong>Map tiles</strong> may be loaded from OpenStreetMap tile servers.</li>
-        <li><strong>Hosting</strong> (if applicable): the web version may be hosted on Netlify or another hosting provider.</li>
-      </ul>
-      <p>
-        These services may receive standard technical information needed to deliver content, such as your IP address
-        and basic request metadata. Their handling of data is governed by their own privacy policies.
-      </p>
+<h2>3. Offline functionality</h2>
+<p>Geo Explorer uses a service worker and local caching
+to store application files, country information and flag
+images. After successful initial loading and caching,
+supported educational features can work without an
+internet connection.</p>
 
-      <h2>Ads</h2>
-      <p>
-        Geo Explorer does not show ads.
-      </p>
+<h2>4. Hosting and external services</h2>
+<p>The application website is hosted through GitHub Pages.
+The hosting provider may process technical information
+such as IP addresses and request metadata to deliver and
+protect its services.</p>
+<p>GitHub privacy information:
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+GitHub Privacy Statement</a>.</p>
 
-      <h2>Analytics</h2>
-      <p>
-        Geo Explorer does not use analytics trackers by default. If analytics are added in a future version,
-        this policy will be updated accordingly.
-      </p>
+<p>The World Map requests map images from OpenStreetMap
+tile servers. These requests may disclose your IP address,
+browser information and requested map areas to the service.
+The map does not need your precise device location.</p>
 
-      <h2>Children’s Privacy</h2>
-      <p>
-        The app is intended for general audiences and does not knowingly collect personal information from children.
-        If you believe a child has provided personal information, please contact us so we can delete it.
-      </p>
+<p>OpenStreetMap privacy information:
+<a href="https://osmfoundation.org/wiki/Privacy_Policy">
+OpenStreetMap Foundation Privacy Policy</a>.</p>
 
-      <h2>Changes to This Policy</h2>
-      <p>
-        We may update this Privacy Policy from time to time. Updates will be posted on this page with a new “Last updated” date.
-      </p>
+<p>Country information and flag images are bundled with
+the application and do not require live country-data or
+flag-image API requests.</p>
 
-      <h2>Contact</h2>
-      <p>
-        If you have questions about this Privacy Policy, contact:
-        <br />
-        <strong>Email:</strong> <a href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a>
-      </p>
+<h2>5. Advertising and analytics</h2>
+<p>The current geography website does not include
+advertising or dedicated analytics trackers.</p>
 
-      <p class="muted">
-        Note: Replace <code>YOUR_EMAIL_HERE</code> with your real support email before publishing.
-      </p>
-    </div>
-  </div>
+<h2>6. Support communications</h2>
+<p>If you contact us by email, we receive the email address
+and information you choose to provide. This information
+is used to respond to your request and resolve support
+or privacy-related issues.</p>
 
-  <script>
-    document.getElementById("date").textContent = new Date().toISOString().slice(0, 10);
-  </script>
+<h2>7. Data retention and deletion</h2>
+<p>Local quiz progress remains on your device until it
+is reset or the relevant storage is cleared.</p>
+<p>Support communications are retained as necessary to
+handle requests and meet applicable legal obligations.</p>
+
+<h2>8. Children's privacy</h2>
+<p>Geo Explorer provides general educational geography
+content and does not require personal profiles.
+Parents or guardians may contact us with privacy concerns.</p>
+
+<h2>9. Your privacy rights</h2>
+<p>Depending on applicable law, you may have rights
+regarding access, correction, deletion, restriction,
+objection and portability of personal information.
+You may also have the right to complain to a relevant
+data protection authority.</p>
+
+<h2>10. Policy changes</h2>
+<p>Changes to this policy will be published on this page
+with an updated revision date.</p>
+
+<h2>11. Contact</h2>
+<p>Developer: BambowInfinite<br>
+Email: <a href="mailto:bambowinfinite@proton.me">
+bambowinfinite@proton.me</a></p>
+
+<p><a href="./about.html">About, data sources and credits</a></p>
+</article>
+</main>
 </body>
 </html>
